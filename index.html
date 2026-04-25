@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda Online de Pádel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+
+    <link rel="stylesheet" href="./css/estilos.css" />
+</head>
+
+<body>
+    <!-- Menu Hamburguesa con bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+                    <img src="./assets/img/logo3.png" alt="Logo de la tienda" width="72">
+                    <span class="d-none d-md-inline fw-semibold">Pádel Shop</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+                    aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link active link-categoria" data-categoria="todos">Inicio</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link link-categoria" data-categoria="Paletas">Paletas</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link link-categoria" data-categoria="Paleteros">Paleteros</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link btn btn-link link-categoria" data-categoria="Zapatillas">Zapatillas</button>
+                        </li>
+                    </ul>
+
+                    <form class="d-flex gap-2" id="form-busqueda" role="search">
+                        <input class="form-control bg-dark text-white border-secondary" id="buscarProducto" type="search"
+                            placeholder="Buscar producto" aria-label="Buscar producto" />
+                        <button class="btn btn-custom-green" type="submit">Buscar</button>
+                    </form>
+
+                    <button class="btn btn-outline-light position-relative ms-lg-3 mt-3 mt-lg-0" data-bs-toggle="modal"
+                        data-bs-target="#modalCarrito">
+                        🛒
+                        <span id="contador-carrito"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero">
+            <div class="container hero-contenido">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <h1>Tienda online de pádel</h1>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="#productos" class="btn btn-lg btn-dark">Ver productos</a>
+                            <button class="btn btn-lg btn-outline-dark" data-bs-toggle="modal"
+                                data-bs-target="#modalCarrito">Abrir carrito</button>
+                        </div>
+                    </div>
+
+                    <!-- carrusel -->
+                    <div class="col-lg-6">
+                        <div id="carouselExample" class="carousel slide shadow-sm rounded-4 overflow-hidden">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="./assets/img/palas-de-padel.jpg" class="d-block w-100" alt="Paletas de pádel">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="./assets/img/bolsos-de-padel.jpg" class="d-block w-100" alt="Paleteros de pádel">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="./assets/img/zapatillas-de-padel.jpg" class="d-block w-100" alt="Zapatillas de pádel">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Siguiente</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- catalogo -->
+        <section class="seccion-controles" id="productos">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                    <div>
+                        <p class="text-uppercase text-secondary mb-1">Catálogo</p>
+                        <h2 class="titulo-seccion">Elegí tus productos</h2>
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap align-items-center">
+                        <select id="ordenarProductos" class="form-select form-select-sm select-orden">
+                            <option value="default">Ordenar</option>
+                            <option value="precio-asc">Precio: menor a mayor</option>
+                            <option value="precio-desc">Precio: mayor a menor</option>
+                            <option value="nombre-asc">Nombre: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="estado-productos" class="estado-productos"></div>
+                <div id="contenedor-productos" class="contenedor-productos"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Carrito -->
+    <div class="modal fade" id="modalCarrito" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tu carrito</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="carrito-vacio" class="alert alert-light border">
+                        Todavía no agregaste productos.
+                    </div>
+
+                    <ul id="lista-carrito" class="list-group mb-3"></ul>
+
+                    <div class="resumen-carrito p-3 rounded-3 mb-3">
+                        <div class="d-flex justify-content-between fw-semibold">
+                            <span>Cantidad total:</span>
+                            <span id="contador-productos">0</span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
+                            <span>Total:</span>
+                            <span id="total-carrito">$0.00</span>
+                        </div>
+                    </div>
+
+                    <form id="form-checkout" class="checkout-form">
+                        <h6 class="mb-3">Datos para finalizar la compra</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombreCliente" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombreCliente" placeholder="Ej: Martina López" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="emailCliente" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="emailCliente" placeholder="Ej: martina@gmail.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="direccionCliente" class="form-label">Dirección</label>
+                                <input type="text" class="form-control" id="direccionCliente"
+                                    placeholder="Ej: Av. Corrientes 1234, CABA" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="vaciar-carrito">Vaciar carrito</button>
+                    <button type="button" class="btn btn-success" id="btn-finalizar-compra">Finalizar compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template tarjeta producto -->
+    <template id="tarjeta-producto-template">
+        <article class="tarjeta">
+            <div class="imagen-contenedor">
+                <img src="" alt="">
+            </div>
+            <div class="info">
+                <p class="categoria"></p>
+                <h3></h3>
+                <p class="descripcion"></p>
+                <p class="precio"></p>
+                <div class="controles-carrito">
+                    <button class="btn-cantidad btn-menos" type="button">-</button>
+                    <span class="cantidad">1</span>
+                    <button class="btn-cantidad btn-mas" type="button">+</button>
+                </div>
+                <button class="btn-agregar" type="button">Agregar al carrito</button>
+            </div>
+        </article>
+    </template>
+
+    <!-- Scripts: Bootstrap → SweetAlert2 → carrito → productos -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- js -->
+    <script src="./js/carrito.js"></script>
+    <script src="./js/productos.js"></script>
+</body>
+</html>

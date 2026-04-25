@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nombre": "Paleta Siux Carbon",
+    "categoria": "Paletas",
+    "precio": 150,
+    "imagen": "./img/pala-siux.png",
+    "descripcion": "Ideal para control y potencia en partidos exigentes."
+  },
+  {
+    "id": 2,
+    "nombre": "Paleta Adidas Carbon",
+    "categoria": "Paletas",
+    "precio": 85,
+    "imagen": "./img/pala-adidas.webp",
+    "descripcion": "Ligera y cómoda para jugar con buena salida de bola."
+  },
+  {
+    "id": 3,
+    "nombre": "Paleta Babolat Control",
+    "categoria": "Paletas",
+    "precio": 110,
+    "imagen": "./img/pala-babolat.jpg",
+    "descripcion": "Pensada para quienes priorizan precisión en cada golpe."
+  },
+  {
+    "id": 4,
+    "nombre": "Paleta Wilson Carbon",
+    "categoria": "Paletas",
+    "precio": 95,
+    "imagen": "./img/pala-wilson.png",
+    "descripcion": "Buena opción para entrenar y mejorar técnica."
+  },
+  {
+    "id": 5,
+    "nombre": "Paletero Bullpadel",
+    "categoria": "Paleteros",
+    "precio": 120,
+    "imagen": "./img/paletero-bullpadel.jpg",
+    "descripcion": "Espacioso y resistente para llevar todo el equipo."
+  },
+  {
+    "id": 6,
+    "nombre": "Paletero Wilson",
+    "categoria": "Paleteros",
+    "precio": 130,
+    "imagen": "./img/paletero_wilson_rojo.jpeg",
+    "descripcion": "Diseño simple y cómodo para uso diario."
+  },
+  {
+    "id": 7,
+    "nombre": "Paletero Adidas",
+    "categoria": "Paleteros",
+    "precio": 140,
+    "imagen": "./img/paletero_adidas.png",
+    "descripcion": "Con compartimentos para organizar mejor tus cosas."
+  },
+  {
+    "id": 8,
+    "nombre": "Paletero Head",
+    "categoria": "Paleteros",
+    "precio": 150,
+    "imagen": "./img/paletero_head.jpg",
+    "descripcion": "Práctico y con buen espacio para viajes o entrenamientos."
+  },
+  {
+    "id": 9,
+    "nombre": "Zapatillas Adidas",
+    "categoria": "Zapatillas",
+    "precio": 120,
+    "imagen": "./img/zapatillas-adidas.jpeg",
+    "descripcion": "Pensadas para dar estabilidad en la pista."
+  },
+  {
+    "id": 10,
+    "nombre": "Zapatillas Bullpadel",
+    "categoria": "Zapatillas",
+    "precio": 130,
+    "imagen": "./img/zapatillas-bullpadel.jpeg",
+    "descripcion": "Comodidad y agarre para partidos largos."
+  },
+  {
+    "id": 11,
+    "nombre": "Zapatillas Wilson",
+    "categoria": "Zapatillas",
+    "precio": 140,
+    "imagen": "./img/zapatillas-wilson.jpeg",
+    "descripcion": "Buena amortiguación y diseño deportivo."
+  },
+  {
+    "id": 12,
+    "nombre": "Zapatillas Babolat",
+    "categoria": "Zapatillas",
+    "precio": 150,
+    "imagen": "./img/zapatillas-babolat.jpeg",
+    "descripcion": "Diseñadas para acompañar movimientos rápidos."
+  }
+]
